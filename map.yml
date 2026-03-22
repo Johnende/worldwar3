@@ -1,4 +1,8 @@
 # Map & scenario: John Ende — https://johnende.de
+# TripleA map.yml: https://github.com/triplea-game/triplea/blob/master/docs/map-making/reference/map-yml-file.md
+# Indent with spaces only (no tabs). map_name is shown e.g. in the download-maps UI.
 map_name: worldwar3
+version: 1
 games:
-- {game_name: World War 3 - 2025, file_name: games/worldwar3.xml}
+  - game_name: World War 3 - 2025
+    file_name: worldwar3.xml
