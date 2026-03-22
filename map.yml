@@ -1,0 +1,4 @@
+# Map & scenario: John Ende — https://johnende.de
+map_name: worldwar3
+games:
+- {game_name: World War 3 - 2025, file_name: games/worldwar3.xml}
