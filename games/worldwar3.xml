@@ -1376,6 +1376,7 @@
 
     <propertyList>
         <property name="mapName" value="worldwar3" editable="false"/>
+        <!-- Game notes: games/worldwar3.html — embed into XML: python tools/sync_notes_to_xml.py -->
         <property name="notes">
             <value><![CDATA[
 <html>
@@ -1395,8 +1396,8 @@
 <b>Note:</b> The same description is repeated <b>in German</b> below.</p>
 <hr style="border:0;height:1px;background:#9e9e9e;margin:16px 0;"/>
 <p><b>Time frame:</b> the scenario is set <b>roughly in 2025</b> (contemporary force structure and economy as inspiration, not a prediction of war). Modern global setup on a custom world map. Two coalitions: <b>Allies</b> (Europe, USA, Global Allies) versus <b>Axis</b> (Russians, China, Global Axis), plus <b>Neutral</b> territories.</p>
-<p><b>Who is on which side?</b> Territory ownership is a <b>scenario design choice</b> for a clear WW3-style matchup, <b>not</b> a copy of today’s alliance paperwork. Each region is placed on exactly one starting side so the game is playable and asymmetric but readable: <b>Europe</b> covers European NATO/EU-style holdings; <b>USA</b> covers the United States and the North American partners shown on the map; <b>Global Allies</b> gathers other US-aligned and partner regions (Asia-Pacific, Middle East, India, parts of Latin America, etc.). <b>Russians</b>, <b>China</b>, and <b>Global Axis</b> form the opposing camp (with North Korea folded into the China player here as a buffer). <b>Neutral</b> is used only where the scenario treats a country as non-aligned, hard to assign reliably, or traditionally neutral.</p>
-<p><b>How starting troops were set:</b> Placements are <b>indicative</b>, not a precise order of battle. <b>Infantry</b> on land is loosely scaled to active-manpower-style weight (roughly on the order of one unit per ~100k–125k notional active troops in large areas). <b>Armour</b> follows where bigger modern tank/MBT inventories sit (~2024–25 baseline): more pieces for the largest land powers, single units for many smaller states. <b>Mot.Inf</b> (motorized infantry) marks logistics and staging—NATO’s eastern flank and hubs, Russia’s west/south/Far East, China’s coast and interior lines, major U.S. base regions, and parallel patterns for Global Allies and Global Axis. <b>Aircraft</b> stacks reflect broad regional fighter/bomber strength (simplified ~2025–26 picture). <b>Naval</b> units sit in the main sea zones for each coalition. <b>Bunkers</b> highlight fortified frontiers or strategic points (e.g. Finland, Switzerland).</p>
+<p><b>Who is on which side?</b> Territory ownership is a <b>scenario design choice</b> for a clear WW3-style matchup, <b>not</b> a copy of today's alliance paperwork. Each region is placed on exactly one starting side so the game is playable and asymmetric but readable: <b>Europe</b> covers European NATO/EU-style holdings; <b>USA</b> covers the United States and the North American partners shown on the map; <b>Global Allies</b> gathers other US-aligned and partner regions (Asia-Pacific, Middle East, India, parts of Latin America, etc.). <b>Russians</b>, <b>China</b>, and <b>Global Axis</b> form the opposing camp (with North Korea folded into the China player here as a buffer). <b>Neutral</b> is used only where the scenario treats a country as non-aligned, hard to assign reliably, or traditionally neutral.</p>
+<p><b>How starting troops were set:</b> Placements are <b>indicative</b>, not a precise order of battle. <b>Infantry</b> on land is loosely scaled to active-manpower-style weight (roughly on the order of one unit per ~100k–125k notional active troops in large areas). <b>Armour</b> follows where bigger modern tank/MBT inventories sit (~2024–25 baseline): more pieces for the largest land powers, single units for many smaller states. <b>Mot.Inf</b> (motorized infantry) marks logistics and staging—NATO's eastern flank and hubs, Russia's west/south/Far East, China's coast and interior lines, major U.S. base regions, and parallel patterns for Global Allies and Global Axis. <b>Aircraft</b> stacks reflect broad regional fighter/bomber strength (simplified ~2025–26 picture). <b>Naval</b> units sit in the main sea zones for each coalition. <b>Bunkers</b> highlight fortified frontiers or strategic points (e.g. Finland, Switzerland).</p>
 <p><b>Units:</b> infantry, <b>Mot.Inf</b> (motorized infantry &mdash; trucks, can blitz, uses transport capacity 3), armour, fighters, bombers, carriers, transports, subs, destroyers, cruisers, battleships, factories, AA guns, and buildable <b>Bunkers</b>. <b>Technology</b> is disabled.</p>
 <p><b>Economy:</b> PU income per territory comes from nominal GDP, passed through a <b>compressed log mapping</b> (land territories capped at 9, sea at 0), then a <b>light coalition balance</b> so total Allies vs Axis income stays in a narrow band. Capitals are marked. To regenerate PU values from the same rules, run <tt style="background:#e8e8e8;color:#0a0a0a;padding:2px 6px;border-radius:4px;border:1px solid #999;font-size:95%;">tools/rebalance_pu.py</tt> (optional mapper tool).</p>
 <hr style="border:0;height:1px;background:#9e9e9e;margin:16px 0;"/>
@@ -1411,6 +1412,7 @@
 </div>
 </body>
 </html>
+
 ]]></value>
         </property>
         <property name="Tech Development" value="false" editable="false">
