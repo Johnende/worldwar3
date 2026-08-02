@@ -683,6 +683,7 @@
         <connection t1="Indonesia" t2="Jakarta"/>
         <connection t1="Indonesia" t2="S52"/>
         <connection t1="Indonesia" t2="S70"/>
+        <connection t1="Indonesia" t2="South China Sea"/>
         <connection t1="Iran" t2="Iraq"/>
         <connection t1="Iran" t2="Pakistan"/>
         <connection t1="Iran" t2="Turkmenistan"/>
@@ -974,6 +975,10 @@
         <connection t1="S23" t2="S40"/>
         <connection t1="S23" t2="S41"/>
         <connection t1="S24" t2="S41"/>
+        <!-- Strait of Gibraltar: without it the Mediterranean + Black Sea are a
+             closed basin whose only exit is Suez, so the Suez canal rule would
+             lock that fleet in permanently. Spain and Morocco flank both zones. -->
+        <connection t1="S24" t2="S25"/>
         <connection t1="S24" t2="Spain"/>
         <connection t1="S24" t2="W. North Sea"/>
         <connection t1="S25" t2="S26"/>
@@ -1124,6 +1129,10 @@
         <connection t1="S81" t2="S82"/>
         <connection t1="S82" t2="S83"/>
         <connection t1="S83" t2="S84"/>
+        <!-- Cape Horn: the long way round between Pacific and Atlantic, so losing
+             the Panama Canal does not lock a fleet out of an ocean permanently.
+             Both zones already border Chile at the southern tip. -->
+        <connection t1="S84" t2="S85"/>
         <connection t1="S85" t2="S86"/>
         <connection t1="S85" t2="Uruguay"/>
         <connection t1="S86" t2="S87"/>
@@ -1417,6 +1426,41 @@
         </property>
         <property name="Tech Development" value="false" editable="false">
             <boolean/>
+        </property>
+
+        <!-- ===== Victory conditions =====================================
+             24 victory cities, 12 Allies / 12 Axis at start (4 per power,
+             all six capitals included).  The LOWEST enabled threshold decides
+             the game, so "Projection of Power" (16) is the effective goal.
+             Turn it off to make games longer.                             -->
+        <property name="Projection of Power" value="true" editable="true">
+            <boolean/>
+        </property>
+        <property name="Allies Projection of Power VCs" value="16" editable="true">
+            <number min="0" max="24"/>
+        </property>
+        <property name="Axis Projection of Power VCs" value="16" editable="true">
+            <number min="0" max="24"/>
+        </property>
+
+        <property name="Honorable Surrender" value="true" editable="true">
+            <boolean/>
+        </property>
+        <property name="Allies Honorable Victory VCs" value="19" editable="true">
+            <number min="0" max="24"/>
+        </property>
+        <property name="Axis Honorable Victory VCs" value="19" editable="true">
+            <number min="0" max="24"/>
+        </property>
+
+        <property name="Total Victory" value="true" editable="true">
+            <boolean/>
+        </property>
+        <property name="Allies Total Victory VCs" value="22" editable="true">
+            <number min="0" max="24"/>
+        </property>
+        <property name="Axis Total Victory VCs" value="22" editable="true">
+            <number min="0" max="24"/>
         </property>
     </propertyList>
 
@@ -2336,13 +2380,16 @@
 	    <attachment name="territoryAttachment"  attachTo="Germany" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory" >
             <option name="capital" value="Europe"/>
 		    <option name="production" value="6" />
-	    </attachment>
+            <option name="victoryCity" value="1"/>
+        </attachment>
         <attachment name="territoryAttachment"  attachTo="Moscow" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory" >
             <option name="capital" value="Russians"/>
             <option name="production" value="8" />
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment"  attachTo="St Petersburg" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory" >
             <option name="production" value="5" />
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment"  attachTo="Adriatic Sea" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory" >
             <option name="production" value="0" />
@@ -2395,6 +2442,7 @@
         <attachment name="territoryAttachment" attachTo="Beijing" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="8"/>
             <option name="capital" value="China"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Belarus" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="2"/>
@@ -2456,6 +2504,7 @@
         </attachment>
         <attachment name="territoryAttachment" attachTo="Caucasus" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="5"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Chad" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="1"/>
@@ -2590,9 +2639,11 @@
         <attachment name="territoryAttachment" attachTo="Iran" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="7"/>
             <option name="capital" value="GlobalAxis"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Iraq" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="4"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Ireland" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="3"/>
@@ -2632,6 +2683,7 @@
         </attachment>
         <attachment name="territoryAttachment" attachTo="Kazakhstan" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="4"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Kenya" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="1"/>
@@ -2712,12 +2764,14 @@
         <attachment name="territoryAttachment" attachTo="NY" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="6"/>
             <option name="capital" value="USA"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Namibia" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Nanjing" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="9"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Nebraska" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="3"/>
@@ -2781,6 +2835,7 @@
         </attachment>
         <attachment name="territoryAttachment" attachTo="Pakistan" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="6"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Panama" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="1"/>
@@ -2808,6 +2863,7 @@
         </attachment>
         <attachment name="territoryAttachment" attachTo="Qingdao" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="9"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Qinghai" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="1"/>
@@ -3114,6 +3170,7 @@
         </attachment>
         <attachment name="territoryAttachment" attachTo="Saudi Arabia" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="4"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Sea of Japan" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="0"/>
@@ -3141,12 +3198,14 @@
         </attachment>
         <attachment name="territoryAttachment" attachTo="South Korea" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="4"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="South Sudan" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Spain" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="4"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Sri Lanka" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="1"/>
@@ -3181,9 +3240,11 @@
         </attachment>
         <attachment name="territoryAttachment" attachTo="Tennesse" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="4"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Texas" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="4"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Thailand" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="3"/>
@@ -3194,6 +3255,7 @@
         <attachment name="territoryAttachment" attachTo="Tokio" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="5"/>
             <option name="capital" value="GlobalAllies"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Tunisia" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="1"/>
@@ -3203,6 +3265,7 @@
         </attachment>
         <attachment name="territoryAttachment" attachTo="UK" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="4"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Uganda" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="1"/>
@@ -3245,6 +3308,7 @@
         </attachment>
         <attachment name="territoryAttachment" attachTo="W. Australia" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="3"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="W. Mexico" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="3"/>
@@ -3254,15 +3318,19 @@
         </attachment>
         <attachment name="territoryAttachment" attachTo="W. Siberia" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="4"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="W. Turkey" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="3"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Washington" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="4"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Wuhan" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="9"/>
+            <option name="victoryCity" value="1"/>
         </attachment>
         <attachment name="territoryAttachment" attachTo="Xi'An" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="7"/>
@@ -3290,6 +3358,38 @@
         </attachment>
         <attachment name="territoryAttachment" attachTo="Zimbabwe" javaClass="games.strategy.triplea.attachments.TerritoryAttachment" type="territory">
             <option name="production" value="1"/>
+        </attachment>
+
+        <!-- ===== Canals ================================================
+             A fleet may only pass if its team controls the listed land.
+             Panama  : S38 <-> S48   (only Atlantic/Pacific link on this map)
+             Suez    : Red Sea <-> S29  (bypass around Africa exists)       -->
+        <attachment name="canalAttachmentPanama" attachTo="S38" javaClass="games.strategy.triplea.attachments.CanalAttachment" type="territory">
+            <option name="canalName" value="Panama Canal"/>
+            <option name="landTerritories" value="Panama"/>
+        </attachment>
+        <attachment name="canalAttachmentPanama" attachTo="S48" javaClass="games.strategy.triplea.attachments.CanalAttachment" type="territory">
+            <option name="canalName" value="Panama Canal"/>
+            <option name="landTerritories" value="Panama"/>
+        </attachment>
+        <attachment name="canalAttachmentSuez" attachTo="Red Sea" javaClass="games.strategy.triplea.attachments.CanalAttachment" type="territory">
+            <option name="canalName" value="Suez Canal"/>
+            <option name="landTerritories" value="Egypt:Cairo"/>
+        </attachment>
+        <attachment name="canalAttachmentSuez" attachTo="S29" javaClass="games.strategy.triplea.attachments.CanalAttachment" type="territory">
+            <option name="canalName" value="Suez Canal"/>
+            <option name="landTerritories" value="Egypt:Cairo"/>
+        </attachment>
+        <!-- Bosphorus: Black Sea <-> S28. W. Turkey is the only territory bordering
+             both, so whoever holds it controls every entry to and exit from the
+             Black Sea. Gibraltar (S24 <-> S25) stays deliberately open. -->
+        <attachment name="canalAttachmentBosphorus" attachTo="Black Sea" javaClass="games.strategy.triplea.attachments.CanalAttachment" type="territory">
+            <option name="canalName" value="Bosphorus"/>
+            <option name="landTerritories" value="W. Turkey"/>
+        </attachment>
+        <attachment name="canalAttachmentBosphorus" attachTo="S28" javaClass="games.strategy.triplea.attachments.CanalAttachment" type="territory">
+            <option name="canalName" value="Bosphorus"/>
+            <option name="landTerritories" value="W. Turkey"/>
         </attachment>
     </attachmentList>
 

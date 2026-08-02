@@ -1,0 +1,6 @@
+baCKUP/
+polygons.txt.bak_*
+__pycache__/
+tools/_*preview*/
+tools/_*stage*/
+*.pyc

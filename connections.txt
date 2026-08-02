@@ -672,6 +672,7 @@
 <connection t1="Indonesia" t2="S70"/>
 <connection t1="Indonesia" t2="S71"/>
 <connection t1="Indonesia" t2="S72"/>
+<connection t1="Indonesia" t2="South China Sea"/>
 <connection t1="Iran" t2="Iraq"/>
 <connection t1="Iran" t2="Pakistan"/>
 <connection t1="Iran" t2="Turkmenistan"/>
@@ -950,6 +951,7 @@
 <connection t1="S23" t2="S24"/>
 <connection t1="S23" t2="S40"/>
 <connection t1="S23" t2="S41"/>
+<connection t1="S24" t2="S25"/>
 <connection t1="S24" t2="S41"/>
 <connection t1="S24" t2="Spain"/>
 <connection t1="S24" t2="W. North Sea"/>
@@ -1114,6 +1116,7 @@
 <connection t1="S81" t2="S82"/>
 <connection t1="S82" t2="S83"/>
 <connection t1="S83" t2="S84"/>
+<connection t1="S84" t2="S85"/>
 <connection t1="S85" t2="S86"/>
 <connection t1="S85" t2="Uruguay"/>
 <connection t1="S86" t2="S87"/>
