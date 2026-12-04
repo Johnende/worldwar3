@@ -1337,10 +1337,26 @@
 		<delegate name="purchase" javaClass="games.strategy.triplea.delegate.PurchaseDelegate" display="Purchase Units"/>
 		<delegate name="endTurn" javaClass="games.strategy.triplea.delegate.EndTurnDelegate" display="Turn Complete"/>
 		<delegate name="endRound" javaClass="games.strategy.triplea.delegate.EndRoundDelegate" display="Round Complete"/>
+		<delegate name="bid" javaClass="games.strategy.triplea.delegate.BidPurchaseDelegate" display="Bid Purchase"/>
+		<delegate name="placeBid" javaClass="games.strategy.triplea.delegate.BidPlaceDelegate" display="Bid Placement"/>
 
 		<sequence>
 
 			<step name="gameInitDelegate" delegate="initDelegate" maxRunCount="1"/>
+
+			<!-- Bids: run once before round 1 and are skipped while a player's bid is 0 -->
+			<step name="europeBid" delegate="bid" player="Europe" maxRunCount="1"/>
+			<step name="europeBidPlace" delegate="placeBid" player="Europe" maxRunCount="1"/>
+			<step name="russianBid" delegate="bid" player="Russians" maxRunCount="1"/>
+			<step name="russianBidPlace" delegate="placeBid" player="Russians" maxRunCount="1"/>
+			<step name="chinaBid" delegate="bid" player="China" maxRunCount="1"/>
+			<step name="chinaBidPlace" delegate="placeBid" player="China" maxRunCount="1"/>
+			<step name="usaBid" delegate="bid" player="USA" maxRunCount="1"/>
+			<step name="usaBidPlace" delegate="placeBid" player="USA" maxRunCount="1"/>
+			<step name="globalalliesBid" delegate="bid" player="GlobalAllies" maxRunCount="1"/>
+			<step name="globalalliesBidPlace" delegate="placeBid" player="GlobalAllies" maxRunCount="1"/>
+			<step name="globalaxisBid" delegate="bid" player="GlobalAxis" maxRunCount="1"/>
+			<step name="globalaxisBidPlace" delegate="placeBid" player="GlobalAxis" maxRunCount="1"/>
 
 			<step name="europePurchase" delegate="purchase" player="Europe"/>
 			<step name="europeCombatMove" delegate="move" player="Europe"/>
@@ -1390,6 +1406,45 @@
 
     <propertyList>
         <property name="mapName" value="worldwar3" editable="false"/>
+        <!-- Bids: extra PUs a player spends on units before round 1 -->
+        <property name="Europe bid" value="0" editable="true">
+            <number min="0" max="1000"/>
+        </property>
+        <property name="Russians bid" value="0" editable="true">
+            <number min="0" max="1000"/>
+        </property>
+        <property name="China bid" value="0" editable="true">
+            <number min="0" max="1000"/>
+        </property>
+        <property name="USA bid" value="0" editable="true">
+            <number min="0" max="1000"/>
+        </property>
+        <property name="GlobalAllies bid" value="0" editable="true">
+            <number min="0" max="1000"/>
+        </property>
+        <property name="GlobalAxis bid" value="0" editable="true">
+            <number min="0" max="1000"/>
+        </property>
+        <!-- Low Luck: hits from summed strength instead of single dice -->
+        <property name="Low Luck" value="false" editable="true">
+            <boolean/>
+        </property>
+        <property name="Low Luck for AntiAircraft" value="false" editable="true">
+            <boolean/>
+        </property>
+        <property name="Low Luck for Bombing and Territory Damage" value="false" editable="true">
+            <boolean/>
+        </property>
+        <!-- Battleships take two hits; damaged battleships and bunkers repair at the end of each turn -->
+        <property name="Two hit battleship" value="true" editable="true">
+            <boolean/>
+        </property>
+        <property name="Units Repair Hits End Turn" value="true" editable="true">
+            <boolean/>
+        </property>
+        <property name="Units Repair Hits Start Turn" value="false" editable="true">
+            <boolean/>
+        </property>
         <property name="Tech Development" value="false" editable="false">
             <boolean/>
         </property>
@@ -2329,7 +2384,7 @@
             <option name="attack" value="4"/>
             <option name="defense" value="4"/>
             <option name="canBombard" value="true"/>
-            <option name="hitPoints" value="1"/>
+            <option name="hitPoints" value="2"/>
         </attachment>
 
         <attachment name="unitAttachment" attachTo="destroyer" javaClass="games.strategy.triplea.attachments.UnitAttachment" type="unitType">
